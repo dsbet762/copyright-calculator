@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copyright Term Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Copyright Term Calculator</h1>
+            <p class="subtitle">Enter inputs to determine the copyright duration and status of a U.S.-published or unpublished work under U.S. copyright law. Read disclaimer* at the bottom of the page.</p>
+        </header>
+        
+        <div class="main-content">
+            <!-- Input Column -->
+            <div class="column input-column">
+                <div class="header-row">
+                    <h2>Inputs</h2>
+                    <button class="clear-all-btn" id="clearAllBtn">Clear All</button>
+                </div>
+                
+                <!-- Input A: Work Type -->
+                <div class="input-group">
+                    <label for="input_a">Work type:</label>
+                    <select id="input_a">
+                        <option value="general work">General work</option>
+                        <option value="sound recording">Sound recording</option>
+                        <option value="architectural work">Architectural work</option>
+                    </select>
+                </div>
+                
+                <!-- Input B: Creation Year -->
+                <div class="input-group">
+                    <label for="input_b">Creation year:</label>
+                    <input type="number" id="input_b" placeholder="Enter year">
+                </div>
+                
+                <!-- Input K: Architectural work designed before/after Dec 1, 1990 -->
+                <div class="input-group conditional" id="input_k_group" style="display: none;">
+                    <label>Designed before or after Dec 1, 1990?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="input_k" value="before"> Before</label>
+                        <label><input type="radio" name="input_k" value="on or after"> On or after</label>
+                        <button class="clear-btn" onclick="clearRadio('input_k')">Clear</button>
+                    </div>
+                </div>
+                
+                <!-- Input C: Publication Year -->
+                <div class="input-group">
+                    <label for="input_c">Publication year:</label>
+                    <input type="number" id="input_c" placeholder="Enter year">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="input_c_unpublished">
+                        <label for="input_c_unpublished">Unpublished / not constructed</label>
+                    </div>
+                </div>
+                
+                <!-- Input I: Published before/after March 1, 1989 -->
+                <div class="input-group conditional" id="input_i_group" style="display: none;">
+                    <label>Published before or on/after March 1, 1989?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="input_i" value="before"> Before</label>
+                        <label><input type="radio" name="input_i" value="on or after"> On or after</label>
+                        <button class="clear-btn" onclick="clearRadio('input_i')">Clear</button>
+                    </div>
+                </div>
+                
+                <!-- Input J: Sound recording fixed before/after Feb 15, 1972 -->
+                <div class="input-group conditional" id="input_j_group" style="display: none;">
+                    <label>Fixed before or on/after Feb 15, 1972?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="input_j" value="before"> Before</label>
+                        <label><input type="radio" name="input_j" value="on or after"> On or after</label>
+                        <button class="clear-btn" onclick="clearRadio('input_j')">Clear</button>
+                    </div>
+                </div>
+                
+                <!-- Input L: Architectural work constructed before/after Nov 30, 1990 -->
+                <div class="input-group conditional" id="input_l_group" style="display: none;">
+                    <label>Constructed before or after Nov 30, 1990?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="input_l" value="before"> Before</label>
+                        <label><input type="radio" name="input_l" value="on or after"> On or after</label>
+                        <button class="clear-btn" onclick="clearRadio('input_l')">Clear</button>
+                    </div>
+                </div>
+                
+                <!-- Input D: Author Type -->
+                <div class="input-group">
+                    <div class="label-with-button">
+                        <label>Author type:</label>
+                        <button class="clear-btn" onclick="clearRadio('input_d')">Clear</button>
+                    </div>
+                    <div class="radio-group-vertical">
+                        <label><input type="radio" name="input_d" value="individual"> Individual</label>
+                        <label><input type="radio" name="input_d" value="work-made-for-hire"> Work-made-for-hire/anonymous/pseudonymous</label>
+                    </div>
+                </div>
+                
+                <!-- Input E: End of Author's Life -->
+                <div class="input-group input-group-secondary">
+                    <label for="input_e">End of author's life (year):</label>
+                    <input type="number" id="input_e" placeholder="Enter year">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="input_e_unknown">
+                        <label for="input_e_unknown">Author deceased and death year unknown</label>
+                    </div>
+                </div>
+                
+                <!-- Input F: Published with Notice -->
+                <div class="input-group input-group-secondary">
+                    <div class="label-with-button">
+                        <label>Published with notice of copyright?<br><span class="label-subtitle">Works published before March 1, 1989</span></label>
+                        <button class="clear-btn" onclick="clearRadio('input_f')">Clear</button>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="input_f" value="yes"> Yes</label>
+                        <label><input type="radio" name="input_f" value="no"> No</label>
+                    </div>
+                </div>
+                
+                <!-- Input G: Registered within 5 years -->
+                <div class="input-group input-group-secondary">
+                    <div class="label-with-button">
+                        <label>Registered within 5 years?<br><span class="label-subtitle">Works published 1978 to Feb 1989 without notice</span></label>
+                        <button class="clear-btn" onclick="clearRadio('input_g')">Clear</button>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="input_g" value="yes"> Yes</label>
+                        <label><input type="radio" name="input_g" value="no"> No</label>
+                    </div>
+                </div>
+                
+                <!-- Input H: Copyright manually renewed -->
+                <div class="input-group input-group-secondary">
+                    <div class="label-with-button">
+                        <label>Copyright manually renewed?<br><span class="label-subtitle">Works published before 1964 with notice</span></label>
+                        <button class="clear-btn" onclick="clearRadio('input_h')">Clear</button>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="input_h" value="yes"> Yes</label>
+                        <label><input type="radio" name="input_h" value="no"> No</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Output Column -->
+            <div class="column output-column">
+                <h2>Outputs</h2>
+                
+                <div class="output-group">
+                    <label>End of copyright term:</label>
+                    <div class="output-value" id="output_a">-</div>
+                </div>
+                
+                <div class="output-group">
+                    <label>Current copyright status:</label>
+                    <div class="output-value" id="output_b">-</div>
+                </div>
+                
+                <div class="output-group">
+                    <label>Explanation:</label>
+                    <div class="output-value" id="output_c">-</div>
+                </div>
+                
+                <div class="output-group">
+                    <label>Authority:</label>
+                    <div class="output-value" id="output_d">-</div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="disclaimer">
+            <p><span class="disclaimer-title">*This tool does not constitute legal advice.</span> It may contain errors despite best efforts; always independently verify outputs. The accuracy of outputs is subject to the user's inputs, recent legal changes (which may not be reflected), and relevant state and federal laws. The developer is not responsible for any injury resulting from reliance on this tool. Consult an attorney for specific legal guidance.</p>
+        </footer>
+        
+        <div class="feedback-section">
+            <p><strong>Questions or feedback?</strong> Email <a href="mailto:dsbet762@gmail.com">dsbet762@gmail.com</a>.</p>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 Shea Bettwy</p>
+        </div>
+    </div>
+    
+    <script src="script.js?v=5"></script>
+</body>
+</html>

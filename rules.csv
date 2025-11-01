@@ -1,0 +1,236 @@
+input_a,input_b,input_c,input_d,input_e,input_f,input_g,input_h,input_i,input_j,input_k,input_l,output_a,output_b,output_c,output_d
+general work,,[required],[required],,,,,,,,,Need input: Author type or publication year,,,
+general work,,[required],individual,,,,,,,,,Need input: Publication year,,,
+general work,,[required],work-made-for-hire,,,,,,,,,Need input: Publication year,,,
+general work,,unpublished,[required],,,,,,,,,Need input: Author type,,,
+general work,[required],unpublished,individual,[required],,,,,,,,Later of [life of author + 70 years] and 2002,Copyright protected (assuming author is alive or deceased 70 years or less),Life of author + 70 years (no earlier than 2002 for pre-1978 works under 17 U.S.C. 303(a)),"17 U.S.C. 302(a), 303(a)"
+general work,0 to 1977,unpublished,individual,[required],,,,,,,,Later of [life of author + 70 years] and 2002,Copyright protected (assuming author is alive or deceased 70 years or less),Later of [life of author + 70 years] and 2002,"17 U.S.C. 302(a), 303(a)"
+general work,1978 or greater,unpublished,individual,[required],,,,,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),Life of author + 70 years,17 U.S.C. 302(a)
+general work,[required],unpublished,individual,0 or greater,,,,,,,,"=MAX(input_e + 70,2002)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years (no earlier than 2002 for pre-1978 works under 17 U.S.C. 303(a)),"17 U.S.C. 302(a), 303(a)"
+general work,0 to 1977,unpublished,individual,0 or greater,,,,,,,,"=MAX(input_e + 70,2002)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of [life of author + 70 years] and 2002,"17 U.S.C. 302(a), 303(a)"
+general work,1978 or greater,unpublished,individual,0 or greater,,,,,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+general work,[required],unpublished,individual,Unknown,,,,,,,,Need input: Creation year,,,
+general work,0 to 1977,unpublished,individual,Unknown,,,,,,,,"=MAX(input_b + 120,2002)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of [creation year + 120 years] and 2002,"17 U.S.C. 302(e), 303(a)"
+general work,1978 or greater,unpublished,individual,Unknown,,,,,,,,=input_b+120,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Creation year + 120 years,17 U.S.C. 302(e)
+general work,[required],unpublished,work-made-for-hire,,,,,,,,,Need input: Creation year,,,
+general work,0 to 1977,unpublished,work-made-for-hire,,,,,,,,,"=MAX(input_b + 120,2002)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of [creation year + 120 years] and 2002,"17 U.S.C. 302(c), 303(a)"
+general work,1978 or greater,unpublished,work-made-for-hire,,,,,,,,,=input_b+120,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Creation year + 120 years,17 U.S.C. 302(c)
+general work,,0 to 1963,,,[required],,,,,,,Need input: Published with notice of copyright?,,,
+general work,,0 to 1963,,,no,,,,,,,=input_c,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",In public domain upon publication,Copyright Act of 1909; 17 U.S.C. 405(a)
+general work,,0 to 1963,,,yes,,[required],,,,,Need input: Copyright manually renewed?,,,
+general work,,0 to 1963,,,yes,,no,,,,,=input_c + 28,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Publication year + 28 years,Copyright Act of 1909; 17 U.S.C. 304 
+general work,,0 to 1963,,,yes,,yes,,,,,=input_c + 95,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Publication year + 95 years,Copyright Act of 1909; 17 U.S.C. 304 
+general work,,1964 to 1977,,,[required],,,,,,,Need input: Published with notice of copyright?,,,
+general work,,1964 to 1977,,,no,,,,,,,=input_c,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",In public domain upon publication,"Copyright Act of 1909; 17 U.S.C. 304, 405(a) "
+general work,,1964 to 1977,,,yes,,,,,,,=input_c + 95,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Publication year + 95 years,Copyright Act of 1909; 17 U.S.C. 304 
+general work,,1978 to 1988,,,[required],,,,,,,Need input: Published with notice of copyright?,,,
+general work,,1978 to 1988,,,no,[required],,,,,,Need input: Registered with 5 years of publication?,,,
+general work,,1978 to 1988,,,no,no,,,,,,=input_c,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",In public domain upon publication (failed to cure lack of notice),17 U.S.C. 405(a)
+general work,,1978 to 1988,[required],,no,yes,,,,,,Need input: Author type,,,
+general work,[required],1978 to 1988,work-made-for-hire,,no,yes,,,,,,Need input: Creation year,,,
+general work,[required],1978 to 1988,individual,,no,yes,,,,,,Need input: Creation year,,,
+general work,1978 to 1988,1978 to 1988,individual,[required],no,yes,,,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,"17 U.S.C. 302(a), 405(a)"
+general work,1978 to 1988,1978 to 1988,individual,0 or greater,no,yes,,,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,"17 U.S.C. 302(a), 405(a)"
+general work,1978 to 1988,1978 to 1988,individual,Unknown,no,yes,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(e), 405(a)"
+general work,1978 to 1988,1978 to 1988,work-made-for-hire,,no,yes,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(c), 405(a)"
+general work,0 to 1977,1978 to 1988,[required],,no,yes,,,,,,Need input: Author type,,,
+general work,0 to 1977,1978 to 1988,individual,[required],no,yes,,,,,,Later of [life of author + 70 years] and 2047,Copyright protected,,"17 U.S.C. 302(a), 303(a), 405(a)"
+general work,0 to 1977,1978 to 1988,individual,0 or greater,no,yes,,,,,,"=MAX(input_e + 70,2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of [life of author + 70 years] and 2047,"17 U.S.C. 302(a), 303(a), 405(a)"
+general work,0 to 1977,1978 to 1988,individual,Unknown,no,yes,,,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(e), 303(a), 405(a)"
+general work,0 to 1977,1978 to 1988,work-made-for-hire,,no,yes,,,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(c), 303(a), 405(a)"
+general work,,1978 to 1988,[required],,yes,,,,,,,Need input: Author type,,,
+general work,[required],1978 to 1988,work-made-for-hire,,yes,,,,,,,Need input: Creation year,,,
+general work,[required],1978 to 1988,individual,,yes,,,,,,,Need input: Creation year,,,
+general work,1978 to 1988,1978 to 1988,individual,[required],yes,,,,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+general work,1978 to 1988,1978 to 1988,individual,0 or greater,yes,,,,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+general work,1978 to 1988,1978 to 1988,individual,Unknown,yes,,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+general work,1978 to 1988,1978 to 1988,work-made-for-hire,,yes,,,,,,,"=MIN(input_c + 95,input_b + 120)",,Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+general work,0 to 1977,1978 to 1988,[required],,yes,,,,,,,Need input: Author type,,,
+general work,0 to 1977,1978 to 1988,individual,[required],yes,,,,,,,Later of [life of author + 70 years] and 2047,Copyright protected,,"17 U.S.C. 302(a), 303(a)"
+general work,0 to 1977,1978 to 1988,individual,0 or greater,yes,,,,,,,"=MAX(input_e + 70,2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of [life of author + 70 years] and 2047,"17 U.S.C. 302(a), 303(a)"
+general work,0 to 1977,1978 to 1988,individual,Unknown,yes,,,,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(e), 303(a)"
+general work,0 to 1977,1978 to 1988,work-made-for-hire,,yes,,,,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(c), 303(a)"
+general work,,1989,,,,,,[required],,,,"Need input: Published before or after March 1, 1989?",,,
+general work,,1989,,,[required],,,before,,,,Need input: Published with notice of copyright?,,,
+general work,,1989,,,no,[required],,before,,,,Need input: Registered with 5 years of publication?,,,
+general work,,1989,,,no,no,,before,,,,=input_c,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",In public domain upon publication (failed to cure lack of notice),17 U.S.C. 405(a)
+general work,,1989,[required],,no,yes,,before,,,,Need input: Author type,,,
+general work,[required],1989,work-made-for-hire,,no,yes,,before,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(c), 405(a)"
+general work,[required],1989,individual,,no,yes,,before,,,,Need input: Creation year,,,
+general work,1978 to 1989,1989,individual,[required],no,yes,,before,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,"17 U.S.C. 302(a), 405(a)"
+general work,1978 to 1989,1989,individual,0 or greater,no,yes,,before,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,"17 U.S.C. 302(a), 405(a)"
+general work,1978 to 1989,1989,individual,Unknown,no,yes,,before,,,,"=MIN(input_c + 95,input_b + 120)",,Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(e), 405(a)"
+general work,1978 to 1989,1989,work-made-for-hire,,no,yes,,before,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(c), 405(a)"
+general work,0 to 1977,1989,individual,[required],no,yes,,before,,,,Later of [life of author + 70 years] and 2047,Copyright protected,,"17 U.S.C. 302(a), 303(a), 405(a)"
+general work,0 to 1977,1989,individual,0 or greater,no,yes,,before,,,,"=MAX(input_e + 70,2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of [life of author + 70 years] and 2047,"17 U.S.C. 302(a), 303(a), 405(a)"
+general work,0 to 1977,1989,individual,Unknown,no,yes,,before,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(e), 303(a), 405(a)"
+general work,0 to 1977,1989,work-made-for-hire,,no,yes,,before,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(c), 303(a), 405(a)"
+general work,,1989,[required],,yes,,,before,,,,Need input: Author type,,,
+general work,[required],1989,work-made-for-hire,,yes,,,before,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+general work,[required],1989,individual,,yes,,,before,,,,Need input: Creation year,,,
+general work,1978 to 1989,1989,individual,[required],yes,,,before,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+general work,1978 to 1989,1989,individual,0 or greater,yes,,,before,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+general work,1978 to 1989,1989,individual,Unknown,yes,,,before,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(e), 405(a)"
+general work,1978 to 1989,1989,work-made-for-hire,,yes,,,before,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+general work,0 to 1977,1989,individual,[required],yes,,,before,,,,Later of [life of author + 70 years] and 2047,Copyright protected,,"17 U.S.C. 302(a), 303(a)"
+general work,0 to 1977,1989,individual,0 or greater,yes,,,before,,,,"=MAX(input_e + 70,2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of [life of author + 70 years] and 2047,"17 U.S.C. 302(a), 303(a)"
+general work,0 to 1977,1989,individual,Unknown,yes,,,before,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(e), 303(a), 405(a)"
+general work,0 to 1977,1989,work-made-for-hire,,yes,,,before,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(c), 303(a)"
+general work,[required],1989,,,,,,on or after,,,,Need input: Creation year,,,
+general work,1978 to 1989,1989,[required],,,,,on or after,,,,Need input: Author type,,,
+general work,1978 to 1989,1989,individual,[required],,,,on or after,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+general work,1978 to 1989,1989,individual,0 or greater,,,,on or after,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+general work,1978 to 1989,1989,individual,Unknown,,,,on or after,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+general work,1978 to 1989,1989,work-made-for-hire,,,,,on or after,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+general work,0 to 1977,1989,[required],,,,,on or after,,,,Need input: Author type,,,
+general work,0 to 1977,1989,individual,[required],,,,on or after,,,,Later of [life of author + 70 years] and 2047,Copyright protected,,"17 U.S.C. 302(a), 303(a)"
+general work,0 to 1977,1989,individual,0 or greater,,,,on or after,,,,"=MAX(input_e + 70,2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of [life of author + 70 years] and 2047,"17 U.S.C. 302(a), 303(a)"
+general work,0 to 1977,1989,individual,Unknown,,,,on or after,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(e), 303(a)"
+general work,0 to 1977,1989,work-made-for-hire,,,,,on or after,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(c), 303(a)"
+general work,,1990 to 2002,[required],,,,,,,,,Need input: Author type,,,
+general work,[required],1990 to 2002,work-made-for-hire,,,,,,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+general work,[required],1990 to 2002,individual,,,,,,,,,Need input: Creation year,,,
+general work,1978 to 2002,1990 to 2002,individual,[required],,,,,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+general work,1978 to 2002,1990 to 2002,individual,0 or greater,,,,,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+general work,1978 to 2002,1990 to 2002,individual,Unknown,,,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+general work,1978 to 2002,1990 to 2002,work-made-for-hire,,,,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+general work,0 to 1977,1990 to 2002,individual,[required],,,,,,,,Later of [life of author + 70 years] and 2047,Copyright protected,,"17 U.S.C. 302(a), 303(a)"
+general work,0 to 1977,1990 to 2002,individual,0 or greater,,,,,,,,"=MAX(input_e + 70,2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of [life of author + 70 years] and 2047,"17 U.S.C. 302(a), 303(a)"
+general work,0 to 1977,1990 to 2002,individual,Unknown,,,,,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(e), 303(a)"
+general work,0 to 1977,1990 to 2002,work-made-for-hire,,,,,,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(c), 303(a)"
+general work,,2003 or greater,[required],,,,,,,,,Need input: Author type,,,
+general work,,2003 or greater,individual,[required],,,,,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+general work,,2003 or greater,individual,0 or greater,,,,,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+general work,[required],2003 or greater,individual,Unknown,,,,,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+general work,0 or greater,2003 or greater,individual,Unknown,,,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+general work,[required],2003 or greater,work-made-for-hire,,,,,,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",,17 U.S.C. 302(c)
+general work,0 or greater,2003 or greater,work-made-for-hire,,,,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+sound recording,,[required],,,,,,,,,,Need input: Publication year,,,
+sound recording,[required],unpublished,,,,,,,,,,Need input: Creation year,,,
+sound recording,0 to 1971,unpublished,,,,,,,,,,"Refer to state laws; enters public domain on February 15, 2067.",Unknown,,"17 U.S.C. 301(c), 1401"
+sound recording,1972,unpublished,,,,,,,[required],,,"Need input: Fixed before or after February 15, 1972?",,,
+sound recording,1972,unpublished,,,,,,,before,,,"Refer to state laws; enters public domain on February 15, 2067.",Unknown,,"17 U.S.C. 301(c), 1401"
+sound recording,1972,unpublished,[required],,,,,,on or after,,,Need input: Author type,,,
+sound recording,1972,unpublished,individual,[required],,,,,on or after,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+sound recording,1972,unpublished,individual,0 or greater,,,,,on or after,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+sound recording,1972,unpublished,individual,Unknown,,,,,on or after,,,"=MAX(input_b + 120,2002)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Creation year + 120 years (no earlier than 2002 under 17 U.S.C. 303(a)),"17 U.S.C. 302(e), 303(a)"
+sound recording,1972,unpublished,work-made-for-hire,,,,,,on or after,,,=input_b + 120,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Creation year + 120 years,17 U.S.C. 302(c)
+sound recording,1973 or greater,unpublished,[required],,,,,,,,,Need input: Author type,,,
+sound recording,1973 or greater,unpublished,individual,[required],,,,,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+sound recording,1973 or greater,unpublished,individual,0 or greater,,,,,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+sound recording,1973 or greater,unpublished,individual,Unknown,,,,,,,,"=MAX(input_b + 120,2002)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Creation year + 120 years (no earlier than 2002 under 17 U.S.C. 303(a)),"17 U.S.C. 302(e), 303(a)"
+sound recording,1973 or greater,unpublished,work-made-for-hire,,,,,,,,,"=MAX(input_b + 120,2002)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Creation year + 120 years (no earlier than 2002 under 17 U.S.C. 303(a)),17 U.S.C. 302(c); 303(a)
+sound recording,,0 to 1922,,,,,,,,,,2021,Public domain,,"17 U.S.C. 301(c), 1401(a)(2)"
+sound recording,,1923 to 1946,,,,,,,,,,=input_c + 100,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Publication year + 95 years + 5-year transition period,"17 U.S.C. 301(c), 1401(a)(2)"
+sound recording,,1947 to 1956,,,,,,,,,,=input_c + 110,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")","Publication year + 95 years + 15-year transition period (with Feb 15, 2067 cap)","17 U.S.C. 301(c), 1401(a)(2)"
+sound recording,,1957 to 1971,,,,,,,,,,"February 15, 2067",Copyright protected,,"17 U.S.C. 301(c), 1401(a)(2)"
+sound recording,,1972,,,,,,,[required],,,"Need input: Published before or after February 15, 1972?",,,
+sound recording,,1972,,,,,,,before,,,"February 15, 2067",Copyright protected,,"17 U.S.C. 301(c), 1401(a)(2)"
+sound recording,,1972,,,[required],,,,on or after,,,Need input: Published with notice of copyright?,,,
+sound recording,,1972,,,no,,,,on or after,,,=input_c,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",In public domain upon publication,Copyright Act of 1909; 17 U.S.C. 405(a)
+sound recording,,1972,,,yes,,,,on or after,,,=input_c + 95,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Publication year + 95 years,Copyright Act of 1909; 17 U.S.C. 304 
+sound recording,,1973 to 1977,,,[required],,,,,,,Need input: Published with notice of copyright?,,,
+sound recording,,1973 to 1977,,,no,,,,,,,=input_c,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",In public domain upon publication,"Copyright Act of 1909; 17 U.S.C. 304, 405(a)"
+sound recording,,1973 to 1977,,,yes,,,,,,,=input_c + 95,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Publication year + 95 years,Copyright Act of 1909; 17 U.S.C. 304 
+sound recording,,1978 to 1988,,,[required],,,,,,,Need input: Published with notice of copyright?,,,
+sound recording,,1978 to 1988,,,no,[required],,,,,,Need input: Registered with 5 years of publication?,,,
+sound recording,,1978 to 1988,,,no,no,,,,,,=input_c,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",In public domain upon publication (failed to cure lack of notice),17 U.S.C. 405(a)
+sound recording,,1978 to 1988,[required],,no,yes,,,,,,Need input: Author type,,,
+sound recording,,1978 to 1988,individual,[required],no,yes,,,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,"17 U.S.C. 302(a), 405(a)"
+sound recording,,1978 to 1988,individual,0 or greater,no,yes,,,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,"17 U.S.C. 302(a), 405(a)"
+sound recording,[required],1978 to 1988,individual,Unknown,no,yes,,,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(e), 405(a)"
+sound recording,0 to 1988,1978 to 1988,individual,Unknown,no,yes,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(e), 405(a)"
+sound recording,[required],1978 to 1988,work-made-for-hire,,no,yes,,,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(c), 405(a)"
+sound recording,0 to 1988,1978 to 1988,work-made-for-hire,,no,yes,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(c), 405(a)"
+sound recording,,1978 to 1988,[required],,yes,,,,,,,Need input: Author type,,,
+sound recording,,1978 to 1988,individual,[required],yes,,,,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,"17 U.S.C. 302(a), 405(a)"
+sound recording,,1978 to 1988,individual,0 or greater,yes,,,,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,"17 U.S.C. 302(a), 405(a)"
+sound recording,[required],1978 to 1988,individual,Unknown,yes,,,,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(e), 405(a)"
+sound recording,0 to 1988,1978 to 1988,individual,Unknown,yes,,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(e), 405(a)"
+sound recording,[required],1978 to 1988,work-made-for-hire,,yes,,,,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(c), 405(a)"
+sound recording,0 to 1988,1978 to 1988,work-made-for-hire,,yes,,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(c), 405(a)"
+sound recording,,1989,,,,,,[required],,,,"Need input: Published before or after March 1, 1989?",,,
+sound recording,,1989,,,[required],,,before,,,,Need input: Published with notice of copyright?,,,
+sound recording,,1989,,,no,,,before,,,,Need input: Registered with 5 years of publication?,,,
+sound recording,,1989,,,no,no,,before,,,,=input_c,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",In public domain upon publication (failed to cure lack of notice),17 U.S.C. 405(a)
+sound recording,,1989,,,no,yes,,before,,,,Need input: Author type,,,
+sound recording,,1989,individual,[required],no,yes,,before,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,"17 U.S.C. 302(a), 405(a)"
+sound recording,,1989,individual,0 or greater,no,yes,,before,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,"17 U.S.C. 302(a), 405(a)"
+sound recording,[required],1989,individual,Unknown,no,yes,,before,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(e), 405(a)"
+sound recording,0 to 1989,1989,individual,Unknown,no,yes,,before,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(e), 405(a)"
+sound recording,[required],1989,work-made-for-hire,,no,yes,,before,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(c), 405(a)"
+sound recording,0 to 1989,1989,work-made-for-hire,,no,yes,,before,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(c), 405(a)"
+sound recording,,1989,,,yes,,,before,,,,Need input: Creation year,,,
+sound recording,,1989,[required],,yes,,,before,,,,Need input: Author type,,,
+sound recording,,1989,individual,[required],yes,,,before,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,"17 U.S.C. 302(a), 405(a)"
+sound recording,,1989,individual,0 or greater,yes,,,before,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,"17 U.S.C. 302(a), 405(a)"
+sound recording,[required],1989,individual,Unknown,yes,,,before,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(e), 405(a)"
+sound recording,0 to 1989,1989,individual,Unknown,yes,,,before,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(e), 405(a)"
+sound recording,[required],1989,work-made-for-hire,,yes,,,before,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(c), 405(a)"
+sound recording,0 to 1989,1989,work-made-for-hire,,yes,,,before,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],"17 U.S.C. 302(c), 405(a)"
+sound recording,,1989,[required],,,,,on or after,,,,Need input: Author type,,,
+sound recording,,1989,individual,[required],,,,on or after,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+sound recording,,1989,individual,0 or greater,,,,on or after,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+sound recording,[required],1989,individual,Unknown,,,,on or after,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+sound recording,0 to 1989,1989,individual,Unknown,,,,on or after,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+sound recording,[required],1989,work-made-for-hire,,,,,on or after,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+sound recording,0 to 1989,1989,work-made-for-hire,,,,,on or after,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+sound recording,,1990 or greater,[required],,,,,,,,,Need input: Author type,,,
+sound recording,,1990 or greater,individual,[required],,,,,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+sound recording,,1990 or greater,individual,0 or greater,,,,,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+sound recording,[required],1990 or greater,individual,Unknown,,,,,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+sound recording,0 or greater,1990 or greater,individual,Unknown,,,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+sound recording,[required],1990 or greater,work-made-for-hire,,,,,,,,,Earlier of {input_c + 95} and [creation year + 120 years],"=IF(input_c+95<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+sound recording,0 or greater,1990 or greater,work-made-for-hire,,,,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+architectural work,[required],,,,,,,,,,,Need input: Creation (design) year,,,
+architectural work,0 to 1989,[required],,,,,,,,,,Need input: Publication (construction) year,,,
+architectural work,0 to 1989,unpublished,,,,,,,,,,"Building not copyrighted; plans or drawings may be protected as pictorial, graphic, or sculptural works.",Public domain,,Architectural Works Copyright Protection Act (1990)
+architectural work,0 to 1989,0 to 1989,,,,,,,,,,"Building not copyrighted; plans or drawings may be protected as pictorial, graphic, or sculptural works.",,,Architectural Works Copyright Protection Act (1990)
+architectural work,0 to 1989,1990,,,,,,,,,[required],"Need input: Constructed before or after Nov 30, 1990?",,,
+architectural work,0 to 1989,1990,,,,,,,,,before,"Building not copyrighted; plans or drawings may be protected as pictorial, graphic, or sculptural works.",Public domain,,Architectural Works Copyright Protection Act (1990)
+architectural work,0 to 1989,1990,[required],,,,,,,,on or after,Need input: Author type,,,
+architectural work,0 to 1989,1990,individual,[required],,,,,,,on or after,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+architectural work,0 to 1989,1990,individual,0 or greater,,,,,,,on or after,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+architectural work,0 to 1989,1990,individual,Unknown,,,,,,,on or after,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(e), 303(a)"
+architectural work,0 to 1989,1990,work-made-for-hire,,,,,,,,on or after,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+architectural work,0 to 1989,1991 to 2002,[required],,,,,,,,,Need input: Author type,,,
+architectural work,0 to 1989,1991 to 2002,individual,[required],,,,,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+architectural work,0 to 1989,1991 to 2002,individual,0 or greater,,,,,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+architectural work,0 to 1989,1991 to 2002,individual,Unknown,,,,,,,,"=MAX(MIN(input_c + 95,input_b + 120),2047)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Later of (earlier of [publication year + 95 years] and [creation year + 120 years]) and 2047,"17 U.S.C. 302(e), 303(a)"
+architectural work,0 to 1989,1991 to 2002,work-made-for-hire,,,,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+architectural work,0 to 1989,2003 or greater,,,,,,,,,,"Building not copyrighted; plans or drawings may be protected as pictorial, graphic, or sculptural works.",Public domain,,Architectural Works Copyright Protection Act (1990)
+architectural work,1990,,,,,,,,,[required],,"Need input: Created (designed) before or after December 1, 1990?",,,
+architectural work,1990,[required],,,,,,,,before,,Need input: Publication (construction) year,,,
+architectural work,1990,unpublished,,,,,,,,before,,"Building not copyrighted; plans or drawings may be protected as pictorial, graphic, or sculptural works.",,,Architectural Works Copyright Protection Act (1990)
+architectural work,1990,0 to 1989,,,,,,,,before,,"Building not copyrighted; plans or drawings may be protected as pictorial, graphic, or sculptural works.",Public domain,,Architectural Works Copyright Protection Act (1990)
+architectural work,1990,1990,,,,,,,,before,[required],"Need input: Constructed before or after Nov 30, 1990?",,,
+architectural work,1990,1990,,,,,,,,before,before,"Building not copyrighted; plans or drawings may be protected as pictorial, graphic, or sculptural works.",Public domain,,Architectural Works Copyright Protection Act (1990)
+architectural work,1990,1990,[required],,,,,,,before,on or after,Need input: Author type,,,
+architectural work,1990,1990,individual,[required],,,,,,before,on or after,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+architectural work,1990,1990,individual,0 or greater,,,,,,before,on or after,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+architectural work,1990,1990,individual,Unknown,,,,,,before,on or after,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+architectural work,1990,1990,work-made-for-hire,,,,,,,before,on or after,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+architectural work,1990,1991 to 2002,[required],,,,,,,before,,Need input: Author type,,,
+architectural work,1990,1991 to 2002,individual,[required],,,,,,before,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+architectural work,1990,1991 to 2002,individual,0 or greater,,,,,,before,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+architectural work,1990,1991 to 2002,individual,Unknown,,,,,,before,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+architectural work,1990,1991 to 2002,work-made-for-hire,,,,,,,before,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+architectural work,1990,2003 or greater,,,,,,,,before,,"Building not copyrighted; plans or drawings may be protected as pictorial, graphic, or sculptural works.",,,Architectural Works Copyright Protection Act (1990)
+architectural work,1990,,[required],,,,,,,on or after,,Need input: Author type,,,
+architectural work,1990,,individual,[required],,,,,,on or after,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+architectural work,1990,,individual,0 or greater,,,,,,on or after,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+architectural work,1990,[required],individual,Unknown,,,,,,on or after,,Need input: Publication year,,,
+architectural work,1990,1990 or greater,individual,Unknown,,,,,,on or after,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+architectural work,1990,unpublished,individual,Unknown,,,,,,on or after,,=input_b + 120,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Creation year + 120 years,17 U.S.C. 302(e)
+architectural work,1990,[required],work-made-for-hire,,,,,,,on or after,,Earlier of {input_b + 120} and [publication year + 95 years],"=IF(input_b + 120<YEAR(TODAY()),""Public domain"",""Indeterminate (need publication year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+architectural work,1990,1990 or greater,work-made-for-hire,,,,,,,on or after,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+architectural work,1990,unpublished,work-made-for-hire,,,,,,,on or after,,=input_b + 120,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Creation year + 120 years,17 U.S.C. 302(c)
+architectural work,1991 or greater,,[required],,,,,,,,,Need input: Author type,,,
+architectural work,1991 or greater,,individual,[required],,,,,,,,Life of author + 70 years,Copyright protected (assuming author is alive or deceased 70 years or less),,17 U.S.C. 302(a)
+architectural work,1991 or greater,,individual,0 or greater,,,,,,,,=input_e + 70,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Life of author + 70 years,17 U.S.C. 302(a)
+architectural work,1991 or greater,[required],individual,Unknown,,,,,,,,Earlier of {input_b + 120} and [publication year + 95 years],"=IF(input_b+120<YEAR(TODAY()),""Public domain"",""Indeterminate (need creation year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+architectural work,1991 or greater,1991 or greater,individual,Unknown,,,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(e)
+architectural work,1991 or greater,unpublished,individual,Unknown,,,,,,,,=input_b + 120,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Creation year + 120 years,17 U.S.C. 302(e)
+architectural work,1991 or greater,[required],work-made-for-hire,,,,,,,,,Earlier of {input_b + 120} and [publication year + 95 years],"=IF(input_b + 120<YEAR(TODAY()),""Public domain"",""Indeterminate (need publication year)"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+architectural work,1991 or greater,1991 or greater,work-made-for-hire,,,,,,,,,"=MIN(input_c + 95,input_b + 120)","=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Earlier of [publication year + 95 years] and [creation year + 120 years],17 U.S.C. 302(c)
+architectural work,1991 or greater,unpublished,work-made-for-hire,,,,,,,,,=input_b + 120,"=IF(output_a<YEAR(TODAY()),""Public domain"",""Copyright protected"")",Creation year + 120 years,17 U.S.C. 302(c)
